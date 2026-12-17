@@ -1,0 +1,109 @@
+{
+  "name": "Confirmar email",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "confirmar-email",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "721abe02-166f-466b-9b7c-7585b39ca512",
+      "name": "Webhook",
+      "webhookId": "03da13d3-d1e1-4395-8a1b-c75ea2b3c228",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tXmBTHxpUnZLtW7i",
+          "name": "Token Kosmos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "tccinfo3bemlt@gmail.com",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "={{ $json.body.nome.split(' ')[0] }}!",
+        "emailFormat": "both",
+        "text": "=Bem-vindo à Kosmos, {{ $json.body.nome.split(' ')[0] }}!\n\nQue bom ter você aqui. Na Kosmos você organiza seus resumos, revisa com flashcards, treina com exercícios e estuda no ritmo do Pomodoro.\n\nPara começar, é só ativar sua conta neste endereço:\n{{ $json.body.link }}\n\nO link vale por 48 horas. Se você não criou uma conta na Kosmos, pode ignorar esta mensagem.\n\nKosmos — plataforma de estudos feita por estudantes.\nVocê recebeu este e-mail porque criou uma conta na Kosmos.\n",
+        "html": "=<!-- ============================================================\n     KOSMOS — HTML do e-mail de confirmação do cadastro\n     Cole TODO este conteúdo no campo \"HTML\" do nó Send Email do fluxo\n     de confirmação no n8n (o passo a passo está em\n     docs/CONFIGURACAO-LOCAL.md, \"Confirmação de e-mail\").\n     Assunto sugerido: Bem-vindo à Kosmos, (primeiro nome)!\n     — com a mesma expressão do primeiro nome usada no texto abaixo.\n\n     Escrito como BOAS-VINDAS, e não como \"confirme seu e-mail\": o\n     formato \"confirme/verifique sua conta + botão\" é o mesmo dos\n     e-mails de golpe, e por isso ia para o spam. O endereço do link\n     também aparece escrito (golpe esconde o link atrás do botão), e\n     não há texto escondido no topo.\n\n     Usa tabelas + estilo inline (compatível com Gmail/Outlook).\n     As expressões entre chaves duplas são preenchidas pelo n8n\n     (não escreva chaves duplas nestes comentários: o n8n as executa).\n     A logo vem do GitHub (Frontend/pages/shared/logo-email.png no main).\n     ============================================================ -->\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#0d0118\" style=\"background:#0d0118;padding:32px 12px\">\n<tr><td align=\"center\">\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:560px\">\n\n  <tr><td align=\"center\" style=\"padding:0 0 20px\">\n    <img src=\"https://raw.githubusercontent.com/KOSMOS-Company/AppPrincipal/main/Frontend/pages/shared/logo-email.png\" width=\"180\" height=\"41\" alt=\"Kosmos\" style=\"display:block;margin:0 auto;width:180px;height:41px;border:0;outline:none;text-decoration:none;font-family:'Segoe UI',Arial,sans-serif;font-size:28px;line-height:41px;font-weight:bold;color:#c97cff;text-align:center\">\n  </td></tr>\n\n  <tr><td bgcolor=\"#1a0230\" style=\"background:#1a0230;border:1px solid #2f0a4b;border-radius:20px;padding:36px 32px;font-family:'Segoe UI',Arial,sans-serif\">\n\n    <h1 style=\"margin:0 0 12px;font-size:24px;line-height:1.3;color:#ffffff\">Bem-vindo à Kosmos, {{ $json.body.nome.split(' ')[0] }}!</h1>\n    <p style=\"margin:0 0 12px;font-size:15px;line-height:1.6;color:#b8a8cc\">Que bom ter você aqui. Na Kosmos você organiza seus resumos, revisa com flashcards, treina com exercícios e estuda no ritmo do Pomodoro.</p>\n    <p style=\"margin:0 0 28px;font-size:15px;line-height:1.6;color:#b8a8cc\">Para começar, é só ativar sua conta:</p>\n\n    <table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\" style=\"margin:0 auto\"><tr>\n      <td align=\"center\" bgcolor=\"#8200db\" style=\"background:#8200db;border-radius:12px\">\n        <a href=\"{{ $json.body.link }}\" style=\"display:inline-block;padding:14px 28px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none\">Ativar minha conta</a>\n      </td>\n    </tr></table>\n\n    <p style=\"margin:24px 0 0;font-size:13px;line-height:1.6;color:#9180a8\">Se o botão não funcionar, copie este endereço no navegador:<br>\n      <a href=\"{{ $json.body.link }}\" style=\"color:#c97cff;word-break:break-all\">{{ $json.body.link }}</a></p>\n\n    <p style=\"margin:20px 0 0;font-size:13px;line-height:1.6;color:#9180a8\">O link vale por 48 horas. Se você não criou uma conta na Kosmos, pode ignorar esta mensagem.</p>\n\n  </td></tr>\n\n  <tr><td align=\"center\" style=\"padding:20px 24px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:12px;line-height:1.6;color:#9180a8\">\n    Kosmos — plataforma de estudos feita por estudantes.<br>\n    Você recebeu este e-mail porque criou uma conta na Kosmos.\n  </td></tr>\n\n</table>\n</td></tr>\n</table>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d181a4c5-a329-4744-ab16-36dccd5724c9",
+      "name": "Send an Email",
+      "webhookId": "96fcb1b5-27f0-45c9-9787-40c9c6782b0a",
+      "credentials": {
+        "smtp": {
+          "id": "AJWYqaffTF31GkPR",
+          "name": "Gmail do Kosmos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        0
+      ],
+      "id": "409a7b44-8e73-4c0c-bc77-84534470fd28",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "bd0ff0d0-c3d4-42a1-b709-7f625e791755",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ce26c63596f0cc4323563c529acfca0cccb0e57f6533d79a60a42c9ff862ae7"
+  },
+  "nodeGroups": [],
+  "id": "awvE5dee1c6TX2xf",
+  "tags": []
+}

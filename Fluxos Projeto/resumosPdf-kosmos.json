@@ -1,0 +1,223 @@
+{
+  "name": "Resumo de pdf ✅",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "f0007ab4-2e88-4c1e-a17e-ad8e7416be79",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "dcd08d22-c635-43af-a375-113a4aeb4b55",
+      "name": "Webhook",
+      "webhookId": "f0007ab4-2e88-4c1e-a17e-ad8e7416be79"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "59b6ca35-3515-4fe0-977f-43fe581a0432",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"sucesso\",\n  \"resumo\": {{ JSON.stringify($json.content.parts[0].text) }}\n}",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              },
+              {
+                "name": "Access-Control-Allow-Headers",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1024,
+        0
+      ],
+      "id": "8c9ac7a7-2bc3-4ff0-9ae5-a4358d8b7821",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c9125e29-a5f1-4ac0-9f21-efd4220b73b6",
+              "name": "texto",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "2d7fc482-e8ca-47cc-a653-d2fa7520646f",
+              "name": "titulo",
+              "value": "={{ $json.info.Title }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "5491fbbe-be39-45d9-a291-674bb652b0af",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        208,
+        176
+      ],
+      "id": "b55532e0-056b-4eec-8d81-150d3a6906ab",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Faça um resumo claro e objetivo destacando os pontos principais do seguinte texto:\n{{ $('Extract from File').item.json.text }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        672,
+        0
+      ],
+      "id": "52eef028-bed3-4b3e-8049-2041b2fe4f24",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        672,
+        256
+      ],
+      "id": "eda2b3b1-45e3-4ed0-93ed-4c489ad5ae31",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "zZX6EYCoSVdwcJPi",
+          "name": "Groq account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f07a34c9-514b-4d27-9451-e9e6c096d6db",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ce26c63596f0cc4323563c529acfca0cccb0e57f6533d79a60a42c9ff862ae7"
+  },
+  "nodeGroups": [],
+  "id": "3B9b1IGDsgiIWxC4",
+  "tags": [
+    {
+      "updatedAt": "2026-08-12T11:34:51.955Z",
+      "createdAt": "2026-08-12T11:34:51.955Z",
+      "id": "18lkRHLx5ci83gyG",
+      "name": "thiago"
+    },
+    {
+      "updatedAt": "2026-08-11T11:38:26.415Z",
+      "createdAt": "2026-08-11T11:38:26.415Z",
+      "id": "iAG7yJ5VY9nQIltK",
+      "name": "dudu"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "name": "Notificações",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "notificacoes",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -304,
+        -32
+      ],
+      "id": "9c951d0e-9d0b-4aa8-8583-6bf779b825ad",
+      "name": "Webhook",
+      "webhookId": "d12fad1f-4660-4dff-9632-f35bf8125a65",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "tXmBTHxpUnZLtW7i",
+          "name": "Token Kosmos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.tipo }}",
+                    "rightValue": "lembrete",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "adf35dba-f0c7-409b-bbb2-fb502d3bdf36"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0f679092-9f5b-4652-9130-f503f081c00f",
+                    "leftValue": "={{ $json.body.tipo }}",
+                    "rightValue": "resumo",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -64,
+        -16
+      ],
+      "id": "0f46d67a-fce3-4325-808f-8bee9c51c574",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "fromEmail": "tccinfo3bemlt@gmail.com",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "={{ $json.body.nome }}, bora estudar hoje? 🌌",
+        "html": "=<!-- ============================================================\n     KOSMOS — HTML do e-mail de lembrete diário\n     Cole TODO este conteúdo no campo \"HTML\" do nó de e-mail do\n     lembrete, no fluxo de notificações (n8n).\n     Dados enviados por Backend/tarefas/notificacoes.php (tipo \"lembrete\").\n     A logo vem do GitHub (Frontend/pages/shared/logo-email.png no main).\n     ============================================================ -->\n<div style=\"display:none;max-height:0;overflow:hidden\">Sua sequência de {{ $json.body.sequencia }} dia(s) está esperando. 25 minutos bastam!</div>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#0d0118\" style=\"background:#0d0118;padding:32px 12px\">\n<tr><td align=\"center\">\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:560px\">\n\n  <tr><td align=\"center\" style=\"padding:0 0 20px\">\n    <img src=\"https://raw.githubusercontent.com/KOSMOS-Company/AppPrincipal/main/Frontend/pages/shared/logo-email.png\" width=\"180\" height=\"41\" alt=\"Kosmos\" style=\"display:block;margin:0 auto;width:180px;height:41px;border:0;outline:none;text-decoration:none\">\n  </td></tr>\n\n  <tr><td bgcolor=\"#1a0230\" align=\"center\" style=\"background:#1a0230;border:1px solid #2f0a4b;border-radius:20px;padding:40px 32px;font-family:'Segoe UI',Arial,sans-serif\">\n\n    <p style=\"margin:0;font-size:56px;line-height:1\">🔥</p>\n    <p style=\"margin:8px 0 0;font-size:40px;font-weight:bold;color:#ffffff\">{{ $json.body.sequencia }}</p>\n    <p style=\"margin:0 0 24px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#9180a8\">dia(s) de sequência</p>\n\n    <h1 style=\"margin:0 0 12px;font-size:24px;line-height:1.3;color:#ffffff\">{{ $json.body.nome.split(' ')[0] }}, ainda dá tempo hoje!</h1>\n    <p style=\"margin:0 0 28px;font-size:15px;line-height:1.6;color:#b8a8cc\">Você ainda não estudou hoje. Um único Pomodoro de 25 minutos já mantém sua sequência viva.</p>\n\n    <table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\" style=\"margin:0 auto\"><tr>\n      <td align=\"center\" bgcolor=\"#8200db\" style=\"background:#8200db;border-radius:12px\">\n        <a href=\"{{ $json.body.link }}\" style=\"display:inline-block;padding:14px 28px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none\">Começar um Pomodoro</a>\n      </td>\n    </tr></table>\n\n  </td></tr>\n\n  <tr><td align=\"center\" style=\"padding:20px 24px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:12px;line-height:1.6;color:#9180a8\">\n    Você recebe este e-mail porque ligou o lembrete diário.<br>Para desligar, vá em <strong style=\"color:#b8a8cc\">Conta › Notificações</strong> na Kosmos.\n  </td></tr>\n\n</table>\n</td></tr>\n</table>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        -96
+      ],
+      "id": "0948d438-2306-4ec6-838f-ad39f457efbe",
+      "name": "Email Lembrete",
+      "webhookId": "f3c25c53-1d16-421b-b113-fa20c196c94b",
+      "credentials": {
+        "smtp": {
+          "id": "AJWYqaffTF31GkPR",
+          "name": "Gmail do Kosmos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "tccinfo3bemlt@gmail.com",
+        "toEmail": "={{ $json.body.email }}",
+        "subject": "Sua semana na Kosmos 📊",
+        "html": "=<!-- ============================================================\n     KOSMOS — HTML do e-mail de resumo semanal\n     Cole TODO este conteúdo no campo \"HTML\" do nó de e-mail do\n     resumo, no fluxo de notificações (n8n).\n     Dados enviados por Backend/tarefas/notificacoes.php (tipo \"resumo\").\n     A logo vem do GitHub (Frontend/pages/shared/logo-email.png no main).\n     ============================================================ -->\n<div style=\"display:none;max-height:0;overflow:hidden\">{{ $json.body.minutos_semana }} minutos de foco e {{ $json.body.xp_semana }} XP esta semana. Veja seu resumo!</div>\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" bgcolor=\"#0d0118\" style=\"background:#0d0118;padding:32px 12px\">\n<tr><td align=\"center\">\n<table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"max-width:560px\">\n\n  <tr><td align=\"center\" style=\"padding:0 0 20px\">\n    <img src=\"https://raw.githubusercontent.com/KOSMOS-Company/AppPrincipal/main/Frontend/pages/shared/logo-email.png\" width=\"180\" height=\"41\" alt=\"Kosmos\" style=\"display:block;margin:0 auto;width:180px;height:41px;border:0;outline:none;text-decoration:none\">\n  </td></tr>\n\n  <tr><td bgcolor=\"#1a0230\" style=\"background:#1a0230;border:1px solid #2f0a4b;border-radius:20px;padding:36px 32px;font-family:'Segoe UI',Arial,sans-serif\">\n\n    <p style=\"margin:0 0 6px;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#9180a8\">Resumo da semana</p>\n    <h1 style=\"margin:0 0 24px;font-size:26px;line-height:1.3;color:#ffffff\">Olha o que você fez, {{ $json.body.nome.split(' ')[0] }} 🚀</h1>\n\n    <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n      <tr>\n        <td width=\"50%\" style=\"padding:0 6px 12px 0\">\n          <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td bgcolor=\"#12011f\" style=\"background:#12011f;border-radius:14px;padding:18px\">\n            <p style=\"margin:0;font-size:28px;font-weight:bold;color:#ffffff\">{{ $json.body.minutos_semana >= 60 ? Math.floor($json.body.minutos_semana / 60) + 'h ' : '' }}{{ $json.body.minutos_semana % 60 }}min</p>\n            <p style=\"margin:4px 0 0;font-size:13px;color:#b8a8cc\">⏱️ de foco</p>\n          </td></tr></table>\n        </td>\n        <td width=\"50%\" style=\"padding:0 0 12px 6px\">\n          <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td bgcolor=\"#12011f\" style=\"background:#12011f;border-radius:14px;padding:18px\">\n            <p style=\"margin:0;font-size:28px;font-weight:bold;color:#f5b942\">{{ $json.body.xp_semana }}</p>\n            <p style=\"margin:4px 0 0;font-size:13px;color:#b8a8cc\">⭐ XP ganho</p>\n          </td></tr></table>\n        </td>\n      </tr>\n      <tr>\n        <td width=\"50%\" style=\"padding:0 6px 0 0\">\n          <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td bgcolor=\"#12011f\" style=\"background:#12011f;border-radius:14px;padding:18px\">\n            <p style=\"margin:0;font-size:28px;font-weight:bold;color:#ffffff\">{{ $json.body.sequencia }}</p>\n            <p style=\"margin:4px 0 0;font-size:13px;color:#b8a8cc\">🔥 dia(s) seguidos</p>\n          </td></tr></table>\n        </td>\n        <td width=\"50%\" style=\"padding:0 0 0 6px\">\n          <table width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\"><tr><td bgcolor=\"#12011f\" style=\"background:#12011f;border-radius:14px;padding:18px\">\n            <p style=\"margin:0;font-size:28px;font-weight:bold;color:#c97cff\">{{ $json.body.revisar_proxima_semana }}</p>\n            <p style=\"margin:4px 0 0;font-size:13px;color:#b8a8cc\">🃏 cartões para revisar</p>\n          </td></tr></table>\n        </td>\n      </tr>\n    </table>\n\n    <p style=\"margin:24px 0 28px;font-size:15px;line-height:1.6;color:#b8a8cc\">Cada minuto conta. Mantenha o ritmo e comece a próxima semana revisando seus cartões.</p>\n\n    <table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" align=\"center\" style=\"margin:0 auto\"><tr>\n      <td align=\"center\" bgcolor=\"#8200db\" style=\"background:#8200db;border-radius:12px\">\n        <a href=\"{{ $json.body.link }}\" style=\"display:inline-block;padding:14px 28px;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none\">Continuar estudando</a>\n      </td>\n    </tr></table>\n\n  </td></tr>\n\n  <tr><td align=\"center\" style=\"padding:20px 24px 0;font-family:'Segoe UI',Arial,sans-serif;font-size:12px;line-height:1.6;color:#9180a8\">\n    Você recebe este e-mail porque ligou o resumo semanal.<br>Para desligar, vá em <strong style=\"color:#b8a8cc\">Conta › Notificações</strong> na Kosmos.\n  </td></tr>\n\n</table>\n</td></tr>\n</table>\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        208,
+        96
+      ],
+      "id": "670805be-9304-4390-99fc-990f217ecb95",
+      "name": "Email Resumo",
+      "webhookId": "cb7ba364-f55b-4620-88cb-ff4342f93167",
+      "credentials": {
+        "smtp": {
+          "id": "AJWYqaffTF31GkPR",
+          "name": "Gmail do Kosmos"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"ok\": true }",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        416,
+        -32
+      ],
+      "id": "8b4d82ce-344f-403f-9951-1ba4932f5efa",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Email Lembrete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email Resumo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Lembrete": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Resumo": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "fca0703a-d122-4698-8307-6db7d8d238cf",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "6ce26c63596f0cc4323563c529acfca0cccb0e57f6533d79a60a42c9ff862ae7"
+  },
+  "nodeGroups": [],
+  "id": "IQIoOiEaQpWGPsCf",
+  "tags": []
+}
